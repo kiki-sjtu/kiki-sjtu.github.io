@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="color-scheme" content="light dark">
-<meta name="description" content="Kai Wang 的个人网站。关于 Agent 工程、模型评测，以及一些学习笔记。">
+<meta name="description" content="Kai Wang 的个人履历与代表项目。">
 <title>Kai Wang</title>
 <style>
 :root{color-scheme:light dark;--bg:#faf9f7;--fg:#252320;--muted:#625d57;--line:#dedbd5;--accent:#8a3a32;--chip:#efebe5}
@@ -16,16 +16,11 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var
 header{display:flex;align-items:baseline;justify-content:space-between;gap:14px;flex-wrap:wrap}
 h1{font-size:clamp(32px,7vw,46px);line-height:1.08;letter-spacing:-.055em;margin:0;font-weight:650}
 nav{font-size:.875rem;color:var(--muted)}section{margin-top:44px}header+section{margin-top:38px}
-h2{font-size:1.1rem;letter-spacing:-.025em;margin:0 0 12px;font-weight:680}.bar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}.bar h2{margin:0}
+h2{font-size:1.1rem;letter-spacing:-.025em;margin:0 0 12px;font-weight:680}
 p{margin:11px 0 0}.muted{color:var(--muted)}
-.switch{display:inline-flex;gap:2px;padding:3px;border:1px solid var(--line);border-radius:8px}
-.switch button{font:inherit;font-size:.8rem;border:0;border-radius:5px;background:transparent;color:var(--muted);padding:3px 7px;cursor:pointer}
-.switch button[aria-pressed=true]{background:var(--chip);color:var(--fg)}
 .list{list-style:none;padding:0;margin:0}
 .row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;padding:10px 0;border-bottom:1px solid var(--line);align-items:baseline}
 .label{font-size:.8rem;white-space:nowrap;color:var(--muted)}
-details{border-bottom:1px solid var(--line);padding:9px 0}summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;gap:10px}
-summary::-webkit-details-marker{display:none}summary::after{content:"+";color:var(--accent)}details[open] summary::after{content:"−"}details p{margin:4px 18px 5px 0;color:var(--muted);font-size:.93rem}
 footer{margin-top:54px;padding-top:14px;border-top:1px solid var(--line);font-size:.8rem;color:var(--muted)}
 @media(max-width:380px){main{width:calc(100% - 32px)}.row{gap:7px}.label{font-size:.73rem}}
 </style>
@@ -36,10 +31,12 @@ footer{margin-top:54px;padding-top:14px;border-top:1px solid var(--line);font-si
     <h1>Kai Wang</h1>
     <nav aria-label="站点链接"><a href="https://github.com/kiki-sjtu" rel="me">GitHub · @kiki-sjtu</a></nav>
   </header>
-  <section aria-labelledby="bio-label">
-    <div class="bar"><h2 id="bio-label">关于我</h2><div class="switch" aria-label="简介长度"><button type="button" aria-pressed="true" aria-controls="bio-more" id="short">简短</button><button type="button" aria-pressed="false" aria-controls="bio-more" id="long">展开</button></div></div>
-    <p>你好，我是 Kai。我关注 Agent 工程和大模型评测，喜欢沿着一条任务追到底：从收到请求，到结果真正交付。</p>
-    <div id="bio-more" hidden><p>我感兴趣的是那些演示里不太显眼的问题：工具调用失败后能不能安全重试、会话和任务该怎样分别保存、模型输出变好又该怎么验证。</p><p class="muted">这里既记录项目，也收集我还在琢磨的技术和数学问题。</p></div>
+  <section aria-labelledby="resume-label">
+    <h2 id="resume-label">个人履历</h2>
+    <ul class="list">
+      <li class="row"><div><strong>上海交通大学</strong><br><span class="muted">应用统计 · 硕士在读</span></div><span class="label">预计 2028 年 6 月毕业</span></li>
+      <li class="row"><span>Agent 研发 · 大模型后训练与评测</span><span class="label">方向</span></li>
+    </ul>
   </section>
   <section aria-labelledby="projects">
     <h2 id="projects">项目</h2>
@@ -48,21 +45,7 @@ footer{margin-top:54px;padding-top:14px;border-top:1px solid var(--line);font-si
       <li class="row"><a href="https://github.com/kiki-sjtu/ClearDoctor">ClearDoctor</a><span class="label">中文医疗问答后训练与评测</span></li>
     </ul>
   </section>
-  <section aria-labelledby="notes">
-    <h2 id="notes">笔记</h2>
-    <details><summary>恢复聊天，不等于恢复任务</summary><p>重新打开会话时，能看到之前的消息，并不代表上一次工具调用可以从中断的位置续跑。要分别看会话记录、任务检查点，以及外部操作是否已经发生。</p></details>
-    <details><summary>同一个胜率，可以有两个分母</summary><p>含平局的胜率是胜局除以全部样本；不含平局的胜率是胜局除以有胜负的样本。比较模型时，先看分母是否一致。</p></details>
-    <details><summary>从几何间隔理解 SVM</summary><p>点到分隔超平面的距离，要把函数值除以法向量的长度。同一个超平面可以把参数一起放大，但点到它的实际距离不会变。</p></details>
-  </section>
   <footer>Kai Wang · <a href="#top">回到顶部</a></footer>
 </main>
-<script>
-const more=document.querySelector('#bio-more');
-const short=document.querySelector('#short');
-const long=document.querySelector('#long');
-function selectBio(expanded){more.hidden=!expanded;short.setAttribute('aria-pressed',String(!expanded));long.setAttribute('aria-pressed',String(expanded));}
-short.addEventListener('click',()=>selectBio(false));
-long.addEventListener('click',()=>selectBio(true));
-</script>
 </body>
 </html>
